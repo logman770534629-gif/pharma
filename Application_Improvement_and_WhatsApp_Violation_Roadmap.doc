@@ -1,0 +1,389 @@
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Pharma Application Improvement and WhatsApp Violation Roadmap</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      line-height: 1.5;
+      color: #1f2933;
+      margin: 40px;
+    }
+    h1 {
+      color: #0f4c81;
+      border-bottom: 2px solid #0f4c81;
+      padding-bottom: 8px;
+    }
+    h2 {
+      color: #1f5f99;
+      margin-top: 28px;
+    }
+    h3 {
+      color: #334e68;
+      margin-top: 18px;
+    }
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      margin: 12px 0 20px;
+    }
+    th, td {
+      border: 1px solid #bcccdc;
+      padding: 8px;
+      vertical-align: top;
+    }
+    th {
+      background: #e6f0fa;
+      color: #102a43;
+    }
+    .note {
+      background: #f0f4f8;
+      border-left: 4px solid #0f4c81;
+      padding: 10px 14px;
+      margin: 14px 0;
+    }
+    .priority {
+      font-weight: bold;
+      color: #9b2c2c;
+    }
+  </style>
+</head>
+<body>
+  <h1>Pharma Application Improvement and WhatsApp Violation Roadmap</h1>
+
+  <p><strong>Project:</strong> Pharma Laravel backend and Flutter mobile app</p>
+  <p><strong>Goal:</strong> Improve the application and its design first, then add violation creation with WhatsApp notification to the pharmacy owner.</p>
+  <p><strong>Recommended order:</strong> Stabilize and improve the current product experience before adding the WhatsApp feature. This prevents building a new workflow on top of weak navigation, inconsistent API behavior, and incomplete mobile screens.</p>
+
+  <h2>1. Current Project Summary</h2>
+  <p>The project currently contains two main parts:</p>
+  <ol>
+    <li><strong>Laravel backend:</strong> authentication, roles and permissions, pharmacies, districts, violation types, violation listing, violation audit logging, and Blade admin views.</li>
+    <li><strong>Flutter mobile app:</strong> login, dashboard, pharmacies, pharmacy create/update/detail, violations list/detail, notifications screen, and settings screen.</li>
+  </ol>
+
+  <div class="note">
+    The backend already has a good base for roles, permissions, API resources, and Sanctum authentication. The biggest gap is that the mobile API does not yet expose the full violation workflow.
+  </div>
+
+  <h2>2. Phase One: Improve Application Design and User Experience</h2>
+
+  <h3>2.1 Define a Consistent Visual System</h3>
+  <ol>
+    <li>Create a design guide for colors, typography, spacing, buttons, cards, forms, empty states, loading states, and error states.</li>
+    <li>Use one primary brand direction across the mobile app and web admin instead of mixed page-specific styles.</li>
+    <li>Keep Arabic RTL support as a first-class requirement across all screens.</li>
+    <li>Improve contrast and readability for field inspectors using the app outdoors.</li>
+  </ol>
+
+  <h3>2.2 Improve Mobile Navigation</h3>
+  <ol>
+    <li>Review the bottom navigation tabs and keep only high-value destinations.</li>
+    <li>Make the primary action obvious: create pharmacy, create violation, search pharmacy, and review urgent cases.</li>
+    <li>Replace placeholder screens with real connected screens or remove them until ready.</li>
+    <li>Add clear back navigation and success/error confirmation after create/update actions.</li>
+  </ol>
+
+  <h3>2.3 Improve Dashboard</h3>
+  <ol>
+    <li>Show key operational numbers: total pharmacies, active licenses, expired licenses, pending licenses, open violations, urgent violations.</li>
+    <li>Add a priority list for pharmacies that need follow-up.</li>
+    <li>Add quick actions: search pharmacy, add pharmacy, create violation, view expired licenses.</li>
+    <li>Use backend-provided summary endpoints instead of calculating all dashboard counts from a limited mobile list.</li>
+  </ol>
+
+  <h3>2.4 Improve Pharmacy Screens</h3>
+  <ol>
+    <li>Make search and filters easier to use on small screens.</li>
+    <li>Add clear license status badges and expiry warnings.</li>
+    <li>Show owner contact actions directly: call, WhatsApp, copy phone number.</li>
+    <li>Improve the pharmacy detail screen with sections: basic info, owner info, license info, violations, documents, history.</li>
+  </ol>
+
+  <h3>2.5 Improve Violation Screens</h3>
+  <ol>
+    <li>Separate violation list, violation detail, create violation, update status, and cancel violation screens.</li>
+    <li>Use color-coded severity and status badges.</li>
+    <li>Show violation number, pharmacy, violation type, severity, status, inspector, dates, action taken, and audit history.</li>
+    <li>Add empty states for no violations and permission-based states when a user cannot create or update violations.</li>
+  </ol>
+
+  <h3>2.6 Improve Forms</h3>
+  <ol>
+    <li>Break long forms into sections with clear labels.</li>
+    <li>Add inline validation before sending requests.</li>
+    <li>Use dropdowns for district, license status, violation type, severity, and status.</li>
+    <li>Use date pickers for issue date, expiry date, closed date, and follow-up date.</li>
+    <li>Prevent duplicate submissions by disabling buttons while saving.</li>
+  </ol>
+
+  <h3>2.7 Improve Empty, Loading, and Error States</h3>
+  <ol>
+    <li>Replace raw technical errors with user-friendly Arabic messages.</li>
+    <li>Add retry buttons for failed network requests.</li>
+    <li>Add skeleton or structured loading states for dashboard, lists, and details.</li>
+    <li>Handle expired sessions cleanly by returning the user to login.</li>
+  </ol>
+
+  <h2>3. Phase Two: Improve Technical Structure Before New Features</h2>
+
+  <h3>3.1 Mobile App Cleanup</h3>
+  <ol>
+    <li>Split large Flutter files into smaller page, widget, service, and state files.</li>
+    <li>Move API calls out of UI widgets where possible.</li>
+    <li>Add a simple state management approach for auth, pharmacies, violations, and notifications.</li>
+    <li>Persist the user token securely so login survives app restart.</li>
+    <li>Remove hardcoded demo login credentials from the login screen.</li>
+  </ol>
+
+  <h3>3.2 Backend Cleanup</h3>
+  <ol>
+    <li>Use FormRequest classes consistently for web and API validation.</li>
+    <li>Move repeated pharmacy and violation business logic into services or actions.</li>
+    <li>Add API endpoints for all mobile workflows instead of relying only on Blade routes.</li>
+    <li>Add pagination metadata support in the mobile app.</li>
+    <li>Add consistent API error responses.</li>
+  </ol>
+
+  <h3>3.3 Quality Checks</h3>
+  <ol>
+    <li>Fix current Flutter analyzer issues in the notifications screen.</li>
+    <li>Install frontend dependencies so the Laravel Vite build can run.</li>
+    <li>Add backend tests for violation creation, status updates, cancellation, permissions, and notification logging.</li>
+    <li>Add Flutter widget tests for login, pharmacy list, create pharmacy, violations list, and create violation form.</li>
+  </ol>
+
+  <h2>4. Phase Three: Add Create Violation Feature</h2>
+
+  <h3>4.1 Backend API Requirements</h3>
+  <ol>
+    <li>Add <strong>POST /api/v1/violations</strong> for creating a violation from the mobile app.</li>
+    <li>Require permission: <strong>add violations</strong>.</li>
+    <li>Validate pharmacy ID, violation type ID, severity, description, and optional action/follow-up fields.</li>
+    <li>Automatically set status to <strong>pending</strong> unless the workflow requires another default.</li>
+    <li>Automatically attach the current authenticated user as the inspector/user who created the violation.</li>
+    <li>Return a structured violation resource including violation number, pharmacy owner phone, status label, severity label, and timestamps.</li>
+  </ol>
+
+  <h3>4.2 Mobile App Requirements</h3>
+  <ol>
+    <li>Add a visible <strong>Create Violation</strong> action from the violations tab and from pharmacy detail.</li>
+    <li>If opened from pharmacy detail, preselect that pharmacy.</li>
+    <li>If opened from violations tab, allow pharmacy search/selection.</li>
+    <li>Load violation types from the existing metadata endpoint.</li>
+    <li>Validate all required fields before submission.</li>
+    <li>After successful creation, show the generated violation number and WhatsApp notification status.</li>
+  </ol>
+
+  <h3>4.3 Data Fields for Create Violation</h3>
+  <table>
+    <tr>
+      <th>Field</th>
+      <th>Required</th>
+      <th>Notes</th>
+    </tr>
+    <tr>
+      <td>pharmacy_id</td>
+      <td>Yes</td>
+      <td>The pharmacy that received the violation.</td>
+    </tr>
+    <tr>
+      <td>violation_type_id</td>
+      <td>Yes</td>
+      <td>Selected from violation types.</td>
+    </tr>
+    <tr>
+      <td>severity</td>
+      <td>Yes</td>
+      <td>Allowed values: low, medium, high.</td>
+    </tr>
+    <tr>
+      <td>description</td>
+      <td>Optional but recommended</td>
+      <td>Inspector notes and violation details.</td>
+    </tr>
+    <tr>
+      <td>action_taken</td>
+      <td>Optional</td>
+      <td>Initial action if any.</td>
+    </tr>
+    <tr>
+      <td>notify_owner</td>
+      <td>Optional</td>
+      <td>Boolean to control whether WhatsApp is sent.</td>
+    </tr>
+  </table>
+
+  <h2>5. Phase Four: Send Violation Message to Owner via WhatsApp</h2>
+
+  <h3>5.1 Recommended Integration Option</h3>
+  <p>Use the official <strong>WhatsApp Business Platform Cloud API</strong> from Meta. It allows a backend server to send WhatsApp messages through a Meta app, phone number ID, and access token.</p>
+
+  <p>Official references:</p>
+  <ol>
+    <li>WhatsApp Cloud API overview: https://developers.facebook.com/docs/whatsapp/cloud-api/</li>
+    <li>Send messages endpoint documentation: https://developers.facebook.com/docs/whatsapp/cloud-api/reference/messages</li>
+    <li>Message templates documentation: https://developers.facebook.com/docs/whatsapp/business-management-api/message-templates/</li>
+  </ol>
+
+  <div class="note">
+    Important: If the pharmacy owner has not recently messaged the business, WhatsApp usually requires an approved message template for business-initiated messages. For violation alerts, use a utility template if it qualifies under Meta's template rules.
+  </div>
+
+  <h3>5.2 WhatsApp Setup Steps</h3>
+  <ol>
+    <li>Create or use an existing Meta Business account.</li>
+    <li>Create a Meta developer app and enable WhatsApp Business Platform.</li>
+    <li>Add a WhatsApp business phone number.</li>
+    <li>Get the phone number ID and WhatsApp Business Account ID.</li>
+    <li>Create a permanent or system-user access token suitable for backend use.</li>
+    <li>Create an approved WhatsApp message template for violation alerts.</li>
+    <li>Store credentials in Laravel environment variables, not in source code.</li>
+  </ol>
+
+  <h3>5.3 Suggested Laravel Environment Variables</h3>
+  <pre>
+WHATSAPP_CLOUD_API_TOKEN=
+WHATSAPP_PHONE_NUMBER_ID=
+WHATSAPP_API_VERSION=v20.0
+WHATSAPP_DEFAULT_COUNTRY_CODE=967
+WHATSAPP_VIOLATION_TEMPLATE_NAME=pharmacy_violation_notice
+WHATSAPP_TEMPLATE_LANGUAGE=ar
+  </pre>
+
+  <h3>5.4 Suggested Violation Message Template</h3>
+  <p>The template should be approved in WhatsApp Manager before production use.</p>
+
+  <pre>
+Template name: pharmacy_violation_notice
+Language: Arabic
+
+Message:
+تم تسجيل مخالفة على {{1}}.
+رقم المخالفة: {{2}}
+نوع المخالفة: {{3}}
+درجة الخطورة: {{4}}
+يرجى مراجعة مكتب الرقابة أو التواصل مع الجهة المختصة.
+  </pre>
+
+  <h3>5.5 Backend Implementation Steps</h3>
+  <ol>
+    <li>Create a WhatsApp service class responsible only for formatting and sending WhatsApp requests.</li>
+    <li>Create a notification log table to store message status, owner phone, violation ID, response payload, and error message if failed.</li>
+    <li>After violation creation, dispatch a queued job to send the WhatsApp message.</li>
+    <li>Do not block violation creation if WhatsApp sending fails.</li>
+    <li>Normalize owner phone numbers before sending, including country code.</li>
+    <li>Record whether the WhatsApp message was sent, failed, skipped, or pending.</li>
+    <li>Add retry behavior for temporary API failures.</li>
+    <li>Add admin/mobile UI visibility for notification status.</li>
+  </ol>
+
+  <h3>5.6 Mobile Implementation Steps</h3>
+  <ol>
+    <li>Add a toggle in the create violation form: <strong>Send WhatsApp notice to owner</strong>.</li>
+    <li>Show the owner phone number before submission.</li>
+    <li>Warn the user if owner phone is missing or invalid.</li>
+    <li>After submission, show one of these results: violation created and WhatsApp sent, violation created but WhatsApp pending, violation created but WhatsApp failed, or violation created without WhatsApp.</li>
+    <li>Allow the inspector to retry sending WhatsApp from violation detail if permitted.</li>
+  </ol>
+
+  <h2>6. Phase Five: Testing Plan</h2>
+
+  <h3>6.1 Backend Tests</h3>
+  <ol>
+    <li>User with <strong>add violations</strong> can create a violation.</li>
+    <li>User without <strong>add violations</strong> receives 403.</li>
+    <li>Invalid pharmacy ID fails validation.</li>
+    <li>Invalid violation type ID fails validation.</li>
+    <li>Invalid severity fails validation.</li>
+    <li>Violation number is generated correctly.</li>
+    <li>Audit record is created after violation creation.</li>
+    <li>WhatsApp job is dispatched when notify_owner is true.</li>
+    <li>WhatsApp is skipped when owner phone is missing.</li>
+    <li>WhatsApp failure is logged without rolling back violation creation.</li>
+  </ol>
+
+  <h3>6.2 Mobile Tests</h3>
+  <ol>
+    <li>Create violation form loads pharmacies and violation types.</li>
+    <li>Required field validation works.</li>
+    <li>Submit button is disabled while saving.</li>
+    <li>Success state shows violation number.</li>
+    <li>WhatsApp status is displayed correctly.</li>
+    <li>Permission-based UI hides create actions when user lacks permission.</li>
+  </ol>
+
+  <h2>7. Rollout Order</h2>
+  <table>
+    <tr>
+      <th>Order</th>
+      <th>Work</th>
+      <th>Reason</th>
+    </tr>
+    <tr>
+      <td>1</td>
+      <td>Design system and mobile UX cleanup</td>
+      <td>Improves all future screens and reduces rework.</td>
+    </tr>
+    <tr>
+      <td>2</td>
+      <td>Mobile architecture cleanup and secure session persistence</td>
+      <td>Creates a stable base for new workflows.</td>
+    </tr>
+    <tr>
+      <td>3</td>
+      <td>Backend API expansion for violations</td>
+      <td>Mobile needs complete endpoints before UI can be finished.</td>
+    </tr>
+    <tr>
+      <td>4</td>
+      <td>Create violation screen in Flutter</td>
+      <td>Core workflow before notification integration.</td>
+    </tr>
+    <tr>
+      <td>5</td>
+      <td>WhatsApp Cloud API service and queue job</td>
+      <td>Notification should be reliable and not block the app.</td>
+    </tr>
+    <tr>
+      <td>6</td>
+      <td>Notification status UI and retry</td>
+      <td>Users need visibility when WhatsApp delivery fails.</td>
+    </tr>
+    <tr>
+      <td>7</td>
+      <td>Full testing and production configuration</td>
+      <td>Prevents permission, token, and notification failures in production.</td>
+    </tr>
+  </table>
+
+  <h2>8. Risks and Decisions Needed</h2>
+  <ol>
+    <li><span class="priority">WhatsApp template approval:</span> The violation message may require Meta approval before it can be sent to owners.</li>
+    <li><span class="priority">Phone number quality:</span> Owner phone numbers must be normalized and validated before sending.</li>
+    <li><span class="priority">Legal/process requirement:</span> Confirm whether WhatsApp notification is legally acceptable as an official notice or only an informal alert.</li>
+    <li><span class="priority">Language:</span> Confirm whether messages should be Arabic only or Arabic and English.</li>
+    <li><span class="priority">Delivery tracking:</span> Decide whether basic send status is enough or whether webhook-based delivery/read status is required.</li>
+  </ol>
+
+  <h2>9. Recommended First Sprint</h2>
+  <ol>
+    <li>Fix Flutter analyzer issues and remove demo notification data.</li>
+    <li>Improve login, dashboard, pharmacy list, and pharmacy detail design.</li>
+    <li>Add secure token persistence.</li>
+    <li>Create backend POST /api/v1/violations endpoint.</li>
+    <li>Create Flutter create violation screen without WhatsApp first.</li>
+    <li>Add tests for violation creation and permissions.</li>
+  </ol>
+
+  <h2>10. Recommended Second Sprint</h2>
+  <ol>
+    <li>Set up WhatsApp Cloud API credentials and approved template.</li>
+    <li>Add Laravel WhatsApp service, queued job, and notification log.</li>
+    <li>Add notify_owner option to create violation endpoint.</li>
+    <li>Show WhatsApp send status in mobile violation detail.</li>
+    <li>Add retry send action for failed WhatsApp messages.</li>
+    <li>Add backend tests for WhatsApp success, failure, and skipped states.</li>
+  </ol>
+</body>
+</html>

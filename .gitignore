@@ -1,0 +1,38 @@
+# Local agent/workspace metadata
+.agents/
+.codex
+
+# Nested repository metadata (the GitHub repository contains both apps)
+**/.git/
+
+# Laravel local and generated files
+phrama_web/.env
+phrama_web/.env.*
+!phrama_web/.env.example
+phrama_web/vendor/
+phrama_web/node_modules/
+phrama_web/public/build/
+phrama_web/public/hot
+phrama_web/public/storage
+phrama_web/storage/logs/*.log
+phrama_web/storage/framework/cache/data/*
+phrama_web/storage/framework/sessions/*
+phrama_web/storage/framework/views/*
+phrama_web/database/*.sqlite
+
+# Flutter/Dart generated and machine-local files
+pharma_app/.dart_tool/
+pharma_app/build/
+pharma_app/.flutter-plugins
+pharma_app/.flutter-plugins-dependencies
+pharma_app/android/.gradle/
+pharma_app/android/build/
+pharma_app/android/local.properties
+pharma_app/linux/flutter/ephemeral/
+pharma_app/ios/Flutter/ephemeral/
+pharma_app/macos/Flutter/ephemeral/
+
+# Common OS/editor files
+.DS_Store
+Thumbs.db
+*.log
